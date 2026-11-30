@@ -1,0 +1,35 @@
+
+/* hanabi V10 — shared directional motion; mobile carousel mask treatment */
+:root{--motion-duration:1600ms;--motion-ease:cubic-bezier(.4,0,.2,1);--motion-rise:16px;--motion-slide:24px}
+[data-h-motion]{--motion-start:0;--motion-duration:1600ms}
+.h-motion-pending:not(:focus-within){opacity:var(--motion-start)}
+.h-motion-active{animation:hanabi-opacity var(--motion-duration) var(--motion-ease) both;animation-delay:var(--motion-delay,0ms)}
+.h-motion-active[data-h-axis="vertical"]{animation:hanabi-opacity var(--motion-duration) var(--motion-ease) both,hanabi-rise var(--motion-duration) var(--motion-ease) both;animation-delay:var(--motion-delay,0ms)}
+@media(min-width:741px){
+/* Animate inner presentation only, never the gallery anchor/snap item. */
+.h-motion-active[data-h-axis="horizontal"]{overflow:clip}
+.h-motion-active[data-h-axis="horizontal"]>.gallery-image,.h-motion-active[data-h-axis="horizontal"]>.insight-card-image,.h-motion-active[data-h-axis="horizontal"]>.finder-card-link,.h-motion-active[data-h-axis="horizontal"]>img,.h-motion-active[data-h-axis="horizontal"]>h3{animation:hanabi-slide 1100ms var(--motion-ease) both;animation-delay:var(--motion-delay,0ms)}
+}
+@keyframes hanabi-opacity{from{opacity:var(--motion-start)}to{opacity:1}}
+@keyframes hanabi-rise{from{transform:translateY(var(--motion-rise))}to{transform:none}}
+@keyframes hanabi-slide{from{transform:translateX(var(--motion-slide))}to{transform:none}}
+@keyframes hanabi-mask{from{-webkit-mask-position:0% 0;mask-position:0% 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}
+@media(max-width:740px){
+[data-h-motion]{--motion-duration:1500ms}
+[data-h-motion="horizontal"]{--motion-start:.22;--motion-duration:1500ms;--motion-slide:12px}
+/* All current mobile horizontal groups are carousels. No transform or clipping of snap items or their children. */
+@supports ((mask-image:linear-gradient(black,transparent)) or (-webkit-mask-image:linear-gradient(black,transparent))){
+[data-h-treatment="mask"].h-motion-pending:not(:focus-within),[data-h-treatment="mask"].h-motion-active{
+opacity:1;
+-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,.22) 0%,rgba(0,0,0,.22) 38.5%,#000 61.5%,#000 100%);
+mask-image:linear-gradient(to right,rgba(0,0,0,.22) 0%,rgba(0,0,0,.22) 38.5%,#000 61.5%,#000 100%);
+-webkit-mask-size:260% 100%;mask-size:260% 100%;
+-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+-webkit-mask-position:0% 0;mask-position:0% 0;
+}
+[data-h-treatment="mask"].h-motion-active{animation:hanabi-mask var(--motion-duration) var(--motion-ease) both;animation-delay:var(--motion-delay,0ms)}
+}
+/* Non-carousel horizontal layouts retain directional inner reveal. */
+.h-motion-active[data-h-axis="horizontal"]:not([data-h-treatment="mask"])>.gallery-image,.h-motion-active[data-h-axis="horizontal"]:not([data-h-treatment="mask"])>.insight-card-image,.h-motion-active[data-h-axis="horizontal"]:not([data-h-treatment="mask"])>img,.h-motion-active[data-h-axis="horizontal"]:not([data-h-treatment="mask"])>h3{animation:hanabi-slide 900ms var(--motion-ease) both;animation-delay:var(--motion-delay,0ms)}
+}
+@media(prefers-reduced-motion:reduce){.h-motion-pending,.h-motion-active{opacity:1!important;transform:none!important;animation:none!important;-webkit-mask-image:none!important;mask-image:none!important}.h-motion-active>*{animation:none!important}}
