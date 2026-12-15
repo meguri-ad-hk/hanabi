@@ -91,3 +91,14 @@ body.hb-inner-canvas > main,body.hb-home-canvas > main,body.hb-inner-canvas > fo
  .hb-home-canvas .canvas{background:var(--surface-open);}
  .hb-home-canvas .canvas::before{content:none;display:none;}
 }
+
+/* Global navigation surface v1.4 — background paint only, never group opacity.
+   Use existing shared scroll state (.is-fixed); the expanded menu stays readable. */
+:root{--hb-header-scrolled:rgba(251,247,245,.86);--hb-header-menu:rgba(251,247,245,.98);}
+.site-header.is-fixed,.directory-page .site-header.is-fixed{
+ background:var(--hb-header-scrolled);color:#483044;opacity:1;
+ -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.directory-page .site-header{position:sticky;top:0;}
+.site-header.menu-open,.site-header.menu-open .mobile-nav{background:var(--hb-header-menu);color:#483044;}
+.site-header.menu-open .lang a[aria-current=page]{background:#483044;color:#fff;}
