@@ -1,0 +1,98 @@
+
+/* HANABI Photographic Layer System v1.0 — shared homepage rendering contract.
+   0 photo / 1 tint / 2 seam / 3 foreground; each composition is isolated.
+   Keep gradients opaque at glyph level; panel alpha applies to background only. */
+:root{
+ --layer-photo:0;--layer-tint:1;--layer-seam:2;--layer-content:3;
+ --surface-light:rgba(255,252,250,.50);
+ /* v1.2: independent paint tokens, photography < milky < plum < foreground. */
+ --milky-edge:rgba(246,240,236,.65);
+ --milky-center:rgba(246,240,236,.83);
+ --milky-mobile:rgba(246,240,236,.86);
+ --plum-panel-alpha:.88;
+ --surface-dark:rgba(52,32,54,var(--plum-panel-alpha));
+ --surface-faq:rgba(255,252,250,.74);
+ --surface-field:rgba(255,255,255,.89);
+}
+.hero.hero-cx,.canvas{isolation:isolate;}
+.hero.hero-cx > .hb-layer-backdrop > img.hero-photo{z-index:var(--layer-photo);}
+.hero.hero-cx > .hb-layer-backdrop::after{z-index:var(--layer-tint);pointer-events:none;}
+.hero.hero-cx > .hb-layer-backdrop::before{z-index:var(--layer-seam);pointer-events:none;}
+.hero.hero-cx>.hero-content{z-index:var(--layer-content);}
+.canvas::before{z-index:var(--layer-photo);pointer-events:none;}
+.canvas::after{z-index:var(--layer-seam);pointer-events:none;}
+.canvas>.container{z-index:var(--layer-content);}
+/* Native, unfiltered foreground. Retain photo filters on photo elements only. */
+.surface,.dark-surface,.faq-main{backdrop-filter:none;-webkit-backdrop-filter:none;}
+#journey.dark-surface{background-color:var(--surface-dark);}
+.canvas>.container>#brief.surface{background-color:var(--surface-light);}
+#faq .faq-main{background-color:var(--surface-faq);}
+#brief .field :is(input,select,textarea){background-color:var(--surface-field);}
+/* Foreground gradient is a paint operation, not a transparent text group. */
+.grad{color:#f34287;-webkit-text-fill-color:currentColor;text-shadow:none;}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+ .grad{color:transparent;-webkit-text-fill-color:transparent;background-clip:text;-webkit-background-clip:text;}
+}
+.hero-title,.hero-positioning,.hero-slogan,.hero-service{color:#fff;text-shadow:none;}
+/* Photo captions still require contrast, but use a restrained local shadow. */
+.gallery-label{text-shadow:0 1px 2px rgba(36,22,36,.85);}
+
+/* Photographic Layer System v1.2: each component contains a backdrop sibling and a
+   native foreground sibling. All visual effects stay inside backdrop. */
+.hb-layer-root{position:relative;isolation:isolate;}
+.hb-layer-root > .hb-layer-backdrop{
+ position:absolute;inset:0;z-index:var(--layer-photo);isolation:isolate;
+ pointer-events:none;overflow:hidden;border-radius:inherit;
+}
+.hb-layer-root > .hb-layer-foreground{
+ position:relative;z-index:var(--layer-content);opacity:1;
+ filter:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+ transform:none;mix-blend-mode:normal;
+}
+/* The original Hero photo / tint / seam declarations now target the
+   independent backdrop. The text is painted above the whole group. */
+.hero.hero-cx > .hb-layer-backdrop > img.hero-photo{z-index:var(--layer-photo);}
+.hero.hero-cx > .hb-layer-backdrop::after{z-index:var(--layer-tint);}
+.hero.hero-cx > .hb-layer-backdrop::before{z-index:var(--layer-seam);}
+.hero.hero-cx > .hero-content.hb-layer-foreground{z-index:var(--layer-content);}
+/* Paint the v1.2 panel fill and existing outline, but paint both on the
+   independent backdrop instead of the content's containing element. */
+#journey.dark-surface.hb-layer-root{background:transparent;box-shadow:none;}
+#journey > .hb-layer-backdrop{background:var(--surface-dark);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);}
+#journey > .journey-body.hb-layer-foreground{z-index:var(--layer-content);}
+
+/* Shared semantic surfaces. Opacity belongs to the background paint only. */
+:root{--surface-reading:rgba(255,252,250,.95);--surface-open:transparent;--hb-page-photo:url("../images/tram-shelter-armani.webp");--hb-page-focal-desktop:50% 48%;--hb-page-focal-mobile:50% 50%;}
+.hb-surface-plum{background:var(--surface-dark);color:#fff;}
+.hb-surface-milky{background:var(--surface-light);}
+.hb-surface-reading{background:var(--surface-reading);}
+.hb-surface-open{background:var(--surface-open);}
+/* Inner page photographic canvas: one stable viewport layer, beneath all content.
+   Hero images and their local overlays are unchanged. Page-specific photos are
+   defined by metadata in the page head. Reading surfaces stay nearly opaque. */
+body.hb-inner-canvas{position:relative;isolation:isolate;background:#f6f0ec;}
+.hb-global-photography{position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:#f6f0ec;background-image:linear-gradient(90deg,var(--milky-edge),var(--milky-center) 18%,var(--milky-center) 82%,var(--milky-edge)),var(--hb-page-photo);background-size:cover;background-position:center,var(--hb-page-focal-desktop);background-repeat:no-repeat;}
+.hb-inner-canvas main,.hb-inner-canvas .border-page .bp-body,.hb-inner-canvas .related-media,.hb-inner-canvas .insight-more{background:transparent;}
+.hb-inner-canvas .insight-reading{background:var(--surface-reading);padding:clamp(16px,3vw,36px);}
+.hb-inner-canvas .bp-product-content{background:var(--surface-reading);}
+.hb-inner-canvas .finder-outro-card{background:var(--surface-dark);}
+.hb-inner-canvas .insight-directory-content{background:transparent;}
+.hb-inner-canvas .hb-legal-reading{background:var(--surface-reading);}
+@media(max-width:740px){.hb-global-photography{background-image:linear-gradient(var(--milky-mobile),var(--milky-mobile)),var(--hb-page-photo);background-position:center,var(--hb-page-focal-mobile);}}
+
+/* Global photographic canvas: a single page-level asset, never a section-level crop. */
+:root{--hb-canvas-photo:url("../images/tram-shelter-armani.webp");}
+@media(max-width:740px){
+  :root{--hb-mobile-photo-x:76%;--hb-mobile-photo-y:50%;}
+  /* Mobile M2: full-screen global canvas with mobile-specific focal point.
+     Keep the same Armani photo, but shift the crop so the ARMANI wordmark sits
+     near the visual center of the mobile viewport. */
+  .canvas::before{
+    background-color:#f6f0ec;
+    background-image:linear-gradient(var(--milky-mobile),var(--milky-mobile)),var(--hb-canvas-photo);
+    background-size:100% 100%,cover;
+    background-position:center,var(--hb-mobile-photo-x) var(--hb-mobile-photo-y);
+    background-repeat:no-repeat;
+    height:100svh;
+  }
+}

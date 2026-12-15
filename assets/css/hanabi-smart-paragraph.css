@@ -1,0 +1,15 @@
+
+/* Shared mobile typography: preserve intentional breaks; prevent short CJK tails.
+   Inline guards are neutral on desktop. Critical semantic tails may be authored in HTML
+   so protection also works when scripts are disabled. No copy edits or forced line breaks. */
+.hb-wrap-tail{white-space:inherit;}
+@media(max-width:740px){
+  :where(main,footer) :is(p,h1,h2,h3,h4,.guide-strategy,.guide-option strong,.service-item strong){line-break:strict;word-break:normal;overflow-wrap:normal;hyphens:none;}
+  :where(main,footer) :is(p,.guide-strategy):not(.eyebrow):not(.hero-slogan):not(.hero-positioning):not(.about-statement){text-wrap:pretty;}
+  :where(main,footer) :is(h1,h2,h3,h4,.guide-option strong,.service-item strong){text-wrap:balance;}
+  :where(main,footer) .hb-wrap-tail{white-space:nowrap;}
+  :where(main,footer) p a{line-break:strict;word-break:normal;}
+  .qa-card h3{text-wrap:balance;}
+  /* Preserve approved hero composition; general h1 rule is for reading pages. */
+  .hero-message h1,.bp-hero-inner h1{text-wrap:wrap;}
+}

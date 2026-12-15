@@ -1,0 +1,98 @@
+
+/* Photographic canvas R2 — readability, rhythm and continuous seam.
+   Original layout, assets, controls, typography family and motion remain intact. */
+:root{--hb-seam:#f6f0ec;--ink:#302235;--mute:#584a59;}
+.hero.hero-cx > .hb-layer-backdrop::after{background:linear-gradient(180deg,rgba(40,17,39,.79) 0%,rgba(49,24,50,.51) 18%,rgba(38,20,39,.56) 39%,rgba(38,20,39,.46) 62%,rgba(49,22,48,.19) 84%,rgba(45,19,44,.10) 100%);}
+.hero.hero-cx > .hb-layer-backdrop::before{height:clamp(170px,20vw,285px);z-index:2;background:linear-gradient(180deg,rgba(246,240,236,0) 0%,rgba(246,240,236,.12) 24%,rgba(246,240,236,.46) 55%,rgba(246,240,236,.83) 82%,var(--hb-seam) 100%);}
+
+.hero-title .grad{background-image:linear-gradient(95deg,#ffae73 8%,#ff987f 48%,#ff78ae 100%);}
+
+/* The photo begins at the seam, not after a padded blank grid strip. */
+.canvas{padding-top:0;margin-top:-1px;}
+.canvas::after{content:"";position:absolute;inset:0 0 auto;height:clamp(180px,23vw,300px);z-index:0;pointer-events:none;background:linear-gradient(180deg,var(--hb-seam) 0%,rgba(246,240,236,.72) 30%,rgba(246,240,236,0) 100%);}
+.canvas>.container{padding-top:clamp(42px,5vw,72px);--home-section-gap:clamp(56px,6.1vw,88px);}
+#media .guide-top{align-items:center;gap:clamp(24px,4vw,48px);margin-bottom:24px;}
+#media .guide-graphic{padding:0 12px;}
+#media .guide-top h2{margin:10px 0 12px;}
+#media .guide-top>div:first-child>.text-link{margin-top:8px;}
+#media .guide-divider{margin:24px 0 28px;border-color:#b9a2b3;}
+#media .guide-option small{color:#80506b;font-size:11px;}
+#media .guide-strategy{color:#584a59;font-size:13px;}
+#media .guide-option a{color:#483044;}
+.eyebrow,.surface .eyebrow{color:#80506b;}
+.why-pillar p,.about-copy>p:not(.eyebrow):not(.about-statement),.section-lead{color:#514352;}
+#journey .eyebrow{color:#eca8bb;}
+#faq .faq-main{background:rgba(255,252,250,.9);}
+.canvas>.container>#brief.surface{background-color:rgba(255,252,250,.88);}
+@media(max-width:740px){
+ .hero.hero-cx > .hb-layer-backdrop::after{background:linear-gradient(180deg,rgba(40,17,39,.78) 0%,rgba(45,22,46,.52) 23%,rgba(38,20,39,.58) 48%,rgba(38,20,39,.45) 72%,rgba(45,19,44,.12) 100%);}
+ .hero.hero-cx > .hb-layer-backdrop::before{height:clamp(125px,25vh,200px);}
+ .canvas::after{height:210px;}
+ .canvas>.container{padding-top:34px;--home-section-gap:56px;}
+ #media .guide-top{gap:26px;margin-bottom:16px;}
+ #media .guide-graphic{padding:0 8px;}
+ #media .guide-top>div:first-child>.text-link{margin-top:6px;}
+ #media .guide-option small{font-size:9px;white-space:normal;line-height:1.45;}
+ #media .guide-strategy{font-size:12px;min-height:0;max-width:16ch;margin-top:5px;line-height:1.65;}
+ #media .guide-divider{margin:20px 0 24px;}
+}
+@media(max-width:359px){#media .guide-option small{font-size:8.5px;}}
+
+/* R3 — common grid rails, translucent surfaces and continuous footer transition. */
+:root{
+ --grid:1200px;
+ --grid-outer:clamp(20px,5vw,60px);
+ --grid-inner:clamp(28px,4vw,48px);
+ --grid-column-gap:clamp(28px,4vw,56px);
+ --footer-fade:clamp(88px,9vw,132px);
+ --footer-plum:#2f1b30;
+ --edge:var(--grid-outer);
+}
+.container{width:calc(100% - 2 * var(--grid-outer));max-width:var(--grid);}
+/* Move the final breathing space inside the photographic grid, so no blank band occurs. */
+.canvas{padding:0;margin-bottom:-1px;}
+.canvas>.container{padding-bottom:var(--footer-fade);}
+.canvas::after{
+ inset:0;height:auto;
+ background:linear-gradient(180deg,var(--hb-seam) 0%,rgba(246,240,236,.72) 30%,rgba(246,240,236,0) 100%) top/100% clamp(180px,23vw,300px) no-repeat,
+ linear-gradient(180deg,rgba(47,27,48,0) 0%,rgba(47,27,48,.20) 28%,rgba(47,27,48,.70) 70%,var(--footer-plum) 100%) bottom/100% var(--footer-fade) no-repeat;
+}
+.footer{background:var(--footer-plum);}
+/* Background alpha only; all foreground content remains at full contrast. */
+#journey.dark-surface{background:rgba(52,32,54,.79);border:1px solid rgba(255,255,255,.19);}
+#journey .journey-step p{color:#fff7fa;}
+#journey .eyebrow{color:#ffd6e2;}
+.canvas>.container>#brief.surface{background-color:rgba(255,252,250,.50);border:1px solid rgba(255,255,255,.48);}
+#brief .field input,#brief .field select,#brief .field textarea{background:rgba(255,255,255,.89);}
+#faq .faq-main{background:rgba(255,252,250,.74);}
+@media(min-width:741px){
+ #media.discovery,#about.about,#why-hanabi.why-hanabi,#journey.journey,#insights.home-insights,#faq.faq,#brief.contact{padding-inline:var(--grid-inner);}
+ #media .guide-top,#about.about,#journey .journey-body,#faq.faq,#brief.contact{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:var(--grid-column-gap);}
+ /* Thin panel outline must not add another pixel to the alignment rail. */
+ #journey.dark-surface,#brief.contact{border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);}
+}
+@media(max-width:740px){
+ :root{--grid-outer:18px;--grid-inner:18px;--home-text-inset:var(--grid-inner);--footer-fade:86px;--edge:var(--grid-outer);}
+ .canvas::after{background-size:100% 210px,100% var(--footer-fade);}
+ #journey.journey,#brief.contact{padding-inline:var(--grid-inner);border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);}
+ .footer>.container{padding-inline:var(--grid-inner);}
+ #why-hanabi.why-hanabi{padding-inline:var(--grid-inner);}
+}
+@media(max-width:359px){:root{--grid-inner:12px;--grid-outer:14px;}}
+
+/* R4 — framed panels share the editorial content rail, not the outer shell rail.
+   Keep the existing section rhythm, translucency and two-column proportions. */
+:root{--panel-inset:var(--grid-inner);--panel-padding:clamp(22px,3vw,36px);}
+.canvas>.container>#journey.journey,
+.canvas>.container>#brief.contact{
+  margin-inline:var(--panel-inset);
+  padding-inline:var(--panel-padding);
+  width:auto;min-width:0;
+}
+#journey .journey-body,#brief .contact-form,#brief .form-fields,#brief .field{min-width:0;}
+@media (min-width:741px) and (max-width:1000px){
+ #brief .form-fields{grid-template-columns:minmax(0,1fr);}
+}
+@media(max-width:740px){
+ :root{--panel-padding:clamp(12px,3.8vw,22px);}
+}
