@@ -37,3 +37,7 @@
 /* Shared text-action accent and placement. */
 .cta-text:hover,.cta-text:focus-visible{border-image:var(--brand-gradient) 1;}
 .cta-end{align-self:flex-end;}
+
+/* Global Footer System v1.7: parent-company disclosure link, both footer variants. */
+footer a.footer-operator-link{color:inherit;font:inherit;letter-spacing:inherit;margin:0;text-decoration:underline;text-underline-offset:3px;}
+footer a.footer-operator-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;}
