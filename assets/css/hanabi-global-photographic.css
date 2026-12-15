@@ -103,9 +103,9 @@ body.hb-inner-canvas > main,body.hb-home-canvas > main,body.hb-inner-canvas > fo
 .site-header.menu-open,.site-header.menu-open .mobile-nav{background:var(--hb-header-menu);color:#483044;}
 .site-header.menu-open .lang a[aria-current=page]{background:#483044;color:#fff;}
 
-/* Global background policy v1.5: default editorial canvas uses the existing D-UP tram.
+/* Global background policy v1.6: default editorial canvas uses the existing D-UP tram.
    Dedicated product photography retains its existing veil. Legal documents opt out. */
-:root{--hb-editorial-milky-edge:rgba(246,240,236,.90);--hb-editorial-milky-center:rgba(246,240,236,.94);--hb-editorial-milky-mobile:rgba(246,240,236,.94);}
+:root{--hb-editorial-milky-edge:rgba(246,240,236,.775);--hb-editorial-milky-center:rgba(246,240,236,.885);--hb-editorial-milky-mobile:rgba(246,240,236,.90);}
 .hb-home-canvas,.hb-inner-canvas.insight-directory{
  --milky-edge:var(--hb-editorial-milky-edge);
  --milky-center:var(--hb-editorial-milky-center);
