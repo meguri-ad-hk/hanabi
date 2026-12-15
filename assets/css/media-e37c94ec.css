@@ -1378,7 +1378,7 @@ html{scroll-padding-top:94px;}
 }
 
 
-.border-detail .border-page{overflow:clip;background:#f6f0ec;}
+.border-detail .border-page{overflow:clip;background:transparent;}
 
 
 .border-detail .border-page .bp-hero{position:relative;min-height:clamp(550px,70svh,790px);display:flex;align-items:center;isolation:isolate;background:#35283c;color:#fff;overflow:hidden;}
@@ -1418,7 +1418,7 @@ html{scroll-padding-top:94px;}
 .border-detail .border-page .bp-hero-caption{position:absolute;z-index:3;right:max(5%,calc((100vw - 1200px)/2));bottom:clamp(55px,5.5vw,88px);font-size:11px;color:#fff8fa;letter-spacing:.02em;white-space:nowrap;text-shadow:0 1px 2px #241624,0 0 4px #241624,0 0 8px #241624;}
 
 
-.border-detail .border-page .bp-body{position:relative;z-index:1;margin-top:-1px;padding:0 0 clamp(26px,3vw,42px);background:radial-gradient(ellipse 70% 40% at 100% 30%,rgba(213,160,180,.12),transparent 80%),linear-gradient(180deg,#f6f0ec,#f1e8ea 58%,#f6f0ec);}
+.border-detail .border-page .bp-body{position:relative;z-index:1;margin-top:-1px;padding:0 0 clamp(26px,3vw,42px);background:transparent;}
 
 
 .border-detail .border-page .bp-explorer{padding:clamp(40px,4.5vw,64px) 0 0;max-width:1200px;margin:auto;background:transparent;border:0;border-radius:var(--shape-editorial);box-shadow:none;}

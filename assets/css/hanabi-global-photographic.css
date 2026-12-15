@@ -62,37 +62,32 @@
 #journey > .journey-body.hb-layer-foreground{z-index:var(--layer-content);}
 
 /* Shared semantic surfaces. Opacity belongs to the background paint only. */
-:root{--surface-reading:rgba(255,252,250,.95);--surface-open:transparent;--hb-page-photo:url("../images/tram-shelter-armani.webp");--hb-page-focal-desktop:50% 48%;--hb-page-focal-mobile:50% 50%;}
+:root{--surface-reading:rgba(255,252,250,.95);--surface-open:transparent;--hb-page-photo:url("../images/tram-shelter-armani.webp");--hb-page-focal-desktop:50% 48%;--hb-page-focal-mobile:53% 50%;}
 .hb-surface-plum{background:var(--surface-dark);color:#fff;}
 .hb-surface-milky{background:var(--surface-light);}
 .hb-surface-reading{background:var(--surface-reading);}
 .hb-surface-open{background:var(--surface-open);}
-/* Inner page photographic canvas: one stable viewport layer, beneath all content.
-   Hero images and their local overlays are unchanged. Page-specific photos are
-   defined by metadata in the page head. Reading surfaces stay nearly opaque. */
-body.hb-inner-canvas{position:relative;isolation:isolate;background:#f6f0ec;}
-.hb-global-photography{position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:#f6f0ec;background-image:linear-gradient(90deg,var(--milky-edge),var(--milky-center) 18%,var(--milky-center) 82%,var(--milky-edge)),var(--hb-page-photo);background-size:cover;background-position:center,var(--hb-page-focal-desktop);background-repeat:no-repeat;}
-.hb-inner-canvas main,.hb-inner-canvas .border-page .bp-body,.hb-inner-canvas .related-media,.hb-inner-canvas .insight-more{background:transparent;}
+/* Global viewport canvas v1.3. Real fixed body-level paint, outside scrolling
+   grid and section stacking contexts. Mobile uses the large viewport so browser
+   toolbar movement cannot uncover a blank strip. No background-attachment:fixed. */
+body.hb-inner-canvas,body.hb-home-canvas{position:relative;isolation:isolate;background:#f6f0ec;}
+.hb-global-photography{position:fixed;inset:0;z-index:0;pointer-events:none;background-color:#f6f0ec;background-image:linear-gradient(90deg,var(--milky-edge),var(--milky-center) 18%,var(--milky-center) 82%,var(--milky-edge)),var(--hb-page-photo);background-size:cover,cover;background-position:center,var(--hb-page-focal-desktop);background-repeat:no-repeat;}
+body.hb-inner-canvas > main,body.hb-home-canvas > main,body.hb-inner-canvas > footer,body.hb-home-canvas > footer{position:relative;z-index:1;}
+/* Page shells are open; only semantic content surfaces receive fill. */
+.hb-inner-canvas main,.hb-inner-canvas .border-page .bp-body,.hb-inner-canvas .related-media,.hb-inner-canvas .insight-more{background:var(--surface-open);}
 .hb-inner-canvas .insight-reading{background:var(--surface-reading);padding:clamp(16px,3vw,36px);}
-.hb-inner-canvas .bp-product-content{background:var(--surface-reading);}
+.hb-inner-canvas .bp-product-content{background:var(--surface-open);}
 .hb-inner-canvas .finder-outro-card{background:var(--surface-dark);}
-.hb-inner-canvas .insight-directory-content{background:transparent;}
+.hb-inner-canvas .insight-directory-content{background:var(--surface-open);}
 .hb-inner-canvas .hb-legal-reading{background:var(--surface-reading);}
-@media(max-width:740px){.hb-global-photography{background-image:linear-gradient(var(--milky-mobile),var(--milky-mobile)),var(--hb-page-photo);background-position:center,var(--hb-page-focal-mobile);}}
-
-/* Global photographic canvas: a single page-level asset, never a section-level crop. */
-:root{--hb-canvas-photo:url("../images/tram-shelter-armani.webp");}
+/* Preserve the approved desktop homepage composition exactly. */
+:root{--hb-canvas-photo:var(--hb-page-photo);}
+.hb-home-canvas > .hb-global-photography{display:none;}
 @media(max-width:740px){
-  :root{--hb-mobile-photo-x:76%;--hb-mobile-photo-y:50%;}
-  /* Mobile M2: full-screen global canvas with mobile-specific focal point.
-     Keep the same Armani photo, but shift the crop so the ARMANI wordmark sits
-     near the visual center of the mobile viewport. */
-  .canvas::before{
-    background-color:#f6f0ec;
-    background-image:linear-gradient(var(--milky-mobile),var(--milky-mobile)),var(--hb-canvas-photo);
-    background-size:100% 100%,cover;
-    background-position:center,var(--hb-mobile-photo-x) var(--hb-mobile-photo-y);
-    background-repeat:no-repeat;
-    height:100svh;
-  }
+ .hb-global-photography{height:100vh;height:100lvh;bottom:auto;background-image:linear-gradient(var(--milky-mobile),var(--milky-mobile)),var(--hb-page-photo);background-position:center,var(--hb-page-focal-mobile);}
+ /* Original Armani photograph; central storefront wordmark is at x≈52%. */
+ .hb-home-canvas{--hb-page-focal-mobile:53% 50%;}
+ .hb-home-canvas > .hb-global-photography{display:block;}
+ .hb-home-canvas .canvas{background:var(--surface-open);}
+ .hb-home-canvas .canvas::before{content:none;display:none;}
 }
